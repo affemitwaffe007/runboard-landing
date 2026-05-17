@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Runboard — Race Matching + Discovery für Läufer mit Strava. Finde Wettkämpfe, die zu deiner Form passen, und entdecke Ziele, die du sonst nie gefunden hättest." />
+
+  <!-- Open Graph (TikTok / Instagram / WhatsApp Link-Preview) -->
+  <meta property="og:title" content="Runboard — Dein nächstes Ziel" />
+  <meta property="og:description" content="Race Matching + Discovery für Läufer mit Strava. Frühen Zugang sichern." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://affemitwaffe007.github.io/runboard-landing/" />
+  <meta name="theme-color" content="#0A0A0A" />
+
+  <title>Runboard — Dein nächstes Ziel</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body>
+  <header class="topbar">
+    <span class="brand">RUNBOARD</span>
+    <span class="brand-status">BETA · WARTELISTE</span>
+  </header>
+
+  <main>
+    <section class="hero">
+      <p class="eyebrow">RACE MATCHING + DISCOVERY</p>
+      <h1 class="display">
+        DEIN<br />NÄCHSTES<br /><span class="display-accent">ZIEL.</span>
+      </h1>
+      <p class="lead">
+        Verbinde Strava. Bekomm Wettkämpfe, die zu deiner aktuellen Form passen —
+        und entdecke Ziele, die du sonst nie gefunden hättest.
+      </p>
+    </section>
+
+    <section class="form-section" aria-labelledby="form-heading">
+      <h2 id="form-heading" class="section-label">FRÜHEN ZUGANG SICHERN</h2>
+      <p class="form-intro">
+        Trag dich ein und du bist dabei, sobald die Beta öffnet. Optional eine Frage
+        an mich — ich antworte persönlich.
+      </p>
+
+      <form
+        id="waitlist-form"
+        class="waitlist-form"
+        method="POST"
+        action="https://8335c73f.sibforms.com/serve/MUIFAOoJdos52K8ux9j5C3YUpUuuq6B-UBY4yAhZ_soDCVzhkgC4c1D_pABRb9hiR833EF8NJBNzsfSxgjTuSKsulzlYSgk9VDloko1O6hydiaAgsCM20rUfdSA2L1yDbAgapgvKFxWHTslA4evGfnXq7Gwu0kemrPqPgFLanDaOfs2QH8QhaGdiO-F7CyT8zL47WKfRwrDyCas1-g=="
+        novalidate
+      >
+        <label class="field">
+          <span class="field-label">E-MAIL</span>
+          <input
+            type="email"
+            id="EMAIL"
+            name="EMAIL"
+            required
+            autocomplete="email"
+            inputmode="email"
+            placeholder="du@beispiel.at"
+          />
+        </label>
+
+        <label class="field">
+          <span class="field-label">DEINE FRAGE <span class="field-label-mute">(OPTIONAL)</span></span>
+          <textarea
+            id="FRAGE"
+            name="FRAGE"
+            rows="3"
+            maxlength="500"
+            placeholder="Was willst du von Runboard wissen?"
+          ></textarea>
+        </label>
+
+        <!-- Brevo-Honeypot gegen Bots: für Menschen unsichtbar -->
+        <input type="text" name="email_address_check" value="" class="honeypot" tabindex="-1" autocomplete="off" aria-hidden="true" />
+
+        <!-- Brevo-Hidden-Inputs (aus dem Embed-Code übernommen) -->
+        <input type="hidden" name="locale" value="de" />
+        <input type="hidden" name="html_type" value="simple" />
+
+        <label class="consent">
+          <input type="checkbox" required />
+          <span>
+            Ich möchte den Runboard-Newsletter erhalten und akzeptiere die
+            <a href="https://affemitwaffe007.github.io/runboard-legal/privacy.html" target="_blank" rel="noopener">Datenschutzerklärung</a>.
+            Abmelden jederzeit per Link in jeder Mail.
+          </span>
+        </label>
+
+        <button type="submit" class="cta">AUF WARTELISTE</button>
+
+        <p class="form-note">
+          Double-Opt-In: Du bekommst eine Bestätigungs-Mail, erst dann bist du auf der Liste.
+        </p>
+      </form>
+    </section>
+
+    <section class="founder">
+      <p class="section-label section-label-mute">HINTER RUNBOARD</p>
+      <p class="founder-text">
+        Solo gebaut. Ich bin selbst Läufer und hab das Problem gelöst, das ich selbst
+        hatte: Wettkämpfe zu finden, die zu meiner Form passen — ohne mich durch
+        zehn Plattformen zu klicken. Den Build teile ich öffentlich auf
+        <a href="REPLACE_WITH_INSTAGRAM_URL" target="_blank" rel="noopener">Instagram</a>
+        und
+        <a href="REPLACE_WITH_TIKTOK_URL" target="_blank" rel="noopener">TikTok</a>.
+      </p>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <nav class="footer-nav">
+      <a href="https://affemitwaffe007.github.io/runboard-legal/privacy.html" target="_blank" rel="noopener">Datenschutz</a>
+      <span class="dot">·</span>
+      <a href="https://affemitwaffe007.github.io/runboard-legal/impressum.html" target="_blank" rel="noopener">Impressum</a>
+    </nav>
+    <p class="footer-meta">© <span id="year">2026</span> Runboard · Österreich</p>
+  </footer>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    const form = document.getElementById('waitlist-form');
+    form.addEventListener('submit', function (e) {
+      const hp = form.elements['email_address_check'];
+      if (hp && hp.value) {
+        e.preventDefault();
+      }
+    });
+  </script>
+</body>
+</html>
